@@ -1,0 +1,32 @@
+$kind: http-request
+url: localhost:8080/api/v1/purchase-point
+method: POST
+order: 3000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "",
+      "city": "Płock",
+      "postalCode": "09400",
+      "voivodeship": "mazowieckie",
+      "latitude": 95,
+      "nip": "774-000-14-54",
+      "phoneNumber": "243641000"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status 400 Bad Request", () => pm.response.to.have.status(400));
+
+      pm.test("ProblemDetail z lista bledow pol", () => {
+          const body = pm.response.json();
+          pm.expect(body.status).to.eql(400);
+          pm.expect(body.errors).to.include.all.keys(
+              "name", "postalCode", "latitude", "nip", "phoneNumber", "coordinatesComplete"
+          );
+      });
