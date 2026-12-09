@@ -1,0 +1,45 @@
+$kind: http-request
+url: localhost:8080/api/v1/purchase-point
+method: POST
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Skup Zbóż Kowalski",
+      "city": "Płock",
+      "address": "ul. Przemysłowa 12",
+      "postalCode": "09-400",
+      "voivodeship": "mazowieckie",
+      "county": "płocki",
+      "latitude": 52.546345,
+      "longitude": 19.706536,
+      "nip": "7740001454",
+      "regon": "610188201",
+      "phoneNumber": "+48243641000",
+      "email": "skup@example.com",
+      "website": "https://example.com"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status 201 Created", () => pm.response.to.have.status(201));
+
+      pm.test("Naglowek Location wskazuje nowy skup", () => {
+          const body = pm.response.json();
+          pm.expect(pm.response.headers.get("Location"))
+              .to.match(new RegExp(`/api/v1/purchase-point/${body.purchasePointId}$`));
+      });
+
+      pm.test("Odpowiedz zawiera dane skupu", () => {
+          const body = pm.response.json();
+          pm.expect(body.purchasePointId).to.be.a("number");
+          pm.expect(body.name).to.eql("Skup Zbóż Kowalski");
+          pm.expect(body.voivodeship).to.eql("mazowieckie");
+          pm.expect(body.active).to.eql(true);
+          pm.expect(body.createdAt).to.be.a("string");
+      });
