@@ -37,3 +37,8 @@ target/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Postman: local variables and workspace config
+**/postman/globals/
+**/postman/environments/*.local.yaml
+**/.postman/
