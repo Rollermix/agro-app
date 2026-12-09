@@ -1,4 +1,31 @@
-name: price-service.yml
+name: price-service
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/price-service/**'
+      - '.github/workflows/price-service.yml'
+  pull_request:
+    paths:
+      - 'services/price-service/**'
+      - '.github/workflows/price-service.yml'
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/price-service
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: services/price-service/pom.xml
+
+      - name: Build
+        run: mvn -B -ntp verify
