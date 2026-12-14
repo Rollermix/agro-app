@@ -12,8 +12,8 @@ public class PurchasePointNotFoundException extends ErrorResponseException {
 
     private static ProblemDetail problem(Long purchasePointId) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
-                HttpStatus.NOT_FOUND, "Nie znaleziono punktu skupu o id " + purchasePointId);
-        problem.setTitle("Punkt skupu nie istnieje");
+                HttpStatus.NOT_FOUND, "Purchase point not found with id: " + purchasePointId);
+        problem.setTitle("Purchase point not found");
         problem.setProperty("purchasePointId", purchasePointId);
         return problem;
     }

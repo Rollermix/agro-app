@@ -15,55 +15,55 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
 public record PurchasePointRequest(
-        @NotBlank(message = "Nazwa jest wymagana")
-        @Size(max = 255, message = "Nazwa moze miec najwyzej 255 znakow")
+        @NotBlank(message = "Name is required")
+        @Size(max = 255, message = "Name must not exceed 255 characters")
         String name,
 
-        @NotBlank(message = "Miasto jest wymagane")
-        @Size(max = 255, message = "Miasto moze miec najwyzej 255 znakow")
+        @NotBlank(message = "City is required")
+        @Size(max = 255, message = "City must not exceed 255 characters")
         String city,
 
-        @Size(max = 255, message = "Adres moze miec najwyzej 255 znakow")
+        @Size(max = 255, message = "Address must not exceed 255 characters")
         String address,
 
-        @Pattern(regexp = "^\\d{2}-\\d{3}$", message = "Kod pocztowy musi miec format NN-NNN, np. 00-950")
+        @Pattern(regexp = "^\\d{2}-\\d{3}$", message = "Postal code must have the format NN-NNN, e.g. 00-950")
         String postalCode,
 
-        @NotNull(message = "Wojewodztwo jest wymagane")
+        @NotNull(message = "Voivodeship is required")
         Voivodeship voivodeship,
 
-        @Size(max = 100, message = "Powiat moze miec najwyzej 100 znakow")
+        @Size(max = 100, message = "County must not exceed 100 characters")
         String county,
 
-        @DecimalMin(value = "-90", message = "Szerokosc geograficzna musi byc w zakresie -90..90")
-        @DecimalMax(value = "90", message = "Szerokosc geograficzna musi byc w zakresie -90..90")
-        @Digits(integer = 3, fraction = 6, message = "Szerokosc geograficzna moze miec najwyzej 6 miejsc po przecinku")
+        @DecimalMin(value = "-90", message = "Latitude must be between -90 and 90")
+        @DecimalMax(value = "90", message = "Latitude must be between -90 and 90")
+        @Digits(integer = 3, fraction = 6, message = "Latitude must have at most 6 decimal places")
         BigDecimal latitude,
 
-        @DecimalMin(value = "-180", message = "Dlugosc geograficzna musi byc w zakresie -180..180")
-        @DecimalMax(value = "180", message = "Dlugosc geograficzna musi byc w zakresie -180..180")
-        @Digits(integer = 3, fraction = 6, message = "Dlugosc geograficzna moze miec najwyzej 6 miejsc po przecinku")
+        @DecimalMin(value = "-180", message = "Longitude must be between -180 and 180")
+        @DecimalMax(value = "180", message = "Longitude must be between -180 and 180")
+        @Digits(integer = 3, fraction = 6, message = "Longitude must have at most 6 decimal places")
         BigDecimal longitude,
 
-        @Pattern(regexp = "^\\d{10}$", message = "NIP musi miec 10 cyfr, bez myslnikow")
+        @Pattern(regexp = "^\\d{10}$", message = "NIP must consist of 10 digits without dashes")
         String nip,
 
-        @Pattern(regexp = "^(\\d{9}|\\d{14})$", message = "REGON musi miec 9 lub 14 cyfr")
+        @Pattern(regexp = "^(\\d{9}|\\d{14})$", message = "REGON must consist of 9 or 14 digits")
         String regon,
 
-        @Pattern(regexp = "^\\+[1-9]\\d{6,14}$", message = "Telefon musi miec format +48123456789")
+        @Pattern(regexp = "^\\+[1-9]\\d{6,14}$", message = "Phone number must have the format +48123456789")
         String phoneNumber,
 
-        @Email(message = "Niepoprawny adres e-mail")
-        @Size(max = 254, message = "E-mail moze miec najwyzej 254 znaki")
+        @Email(message = "Invalid email address")
+        @Size(max = 254, message = "Email must not exceed 254 characters")
         String email,
 
-        @Pattern(regexp = "^https?://.+", message = "Strona musi zaczynac sie od http:// lub https://")
-        @Size(max = 255, message = "Adres strony moze miec najwyzej 255 znakow")
+        @Pattern(regexp = "^https?://.+", message = "Website must start with http:// or https://")
+        @Size(max = 255, message = "Website must not exceed 255 characters")
         String website
 ) {
 
-    @AssertTrue(message = "Szerokosc i dlugosc geograficzna podaje sie razem albo wcale")
+    @AssertTrue(message = "Latitude and longitude must be provided together or not at all")
     boolean isCoordinatesComplete() {
         return (latitude == null) == (longitude == null);
     }

@@ -28,7 +28,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             errors.computeIfAbsent(field, key -> new ArrayList<>()).add(error.getDefaultMessage());
         });
 
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, "Niepoprawne dane w zadaniu");
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, "Invalid request data");
         problem.setProperty("errors", errors);
         return handleExceptionInternal(ex, problem, headers, status, request);
     }
