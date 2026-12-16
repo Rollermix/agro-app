@@ -25,7 +25,7 @@ public class ProductService {
 
     @Transactional
     public ProductResponse createProduct(ProductRequest productRequest) {
-        Product productFromRequest = productRequest.mapFromRequest();
+        Product productFromRequest = productRequest.toProduct();
 
         if (productRepository.existsByProductName(productFromRequest.getProductName())) {
             throw new ProductAlreadyExistsException(productFromRequest.getProductName());
@@ -51,5 +51,10 @@ public class ProductService {
     private boolean isProductNameUniqueViolation(DataIntegrityViolationException e) {
         return e.getCause() instanceof ConstraintViolationException cve
                 && Product.UQ_PRODUCT_NAME.equalsIgnoreCase(cve.getConstraintName());
+    }
+
+    public Product findById(Long productId) {
+        return productRepository.findById(productId)
+                .orElseThrow(() -> new ProductNotFoundException(productId));
     }
 }

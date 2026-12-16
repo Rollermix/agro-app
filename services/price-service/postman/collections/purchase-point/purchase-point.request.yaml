@@ -1,4 +1,4 @@
 $kind: http-request
-url: localhost:8080/api/v1/purchase-point
+url: localhost:8080/api/v1/purchase-points
 method: GET
 order: 1000

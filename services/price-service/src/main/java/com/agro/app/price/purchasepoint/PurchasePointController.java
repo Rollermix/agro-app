@@ -12,7 +12,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/purchase-point")
+@RequestMapping("/api/v1/purchase-points")
 @RequiredArgsConstructor
 public class PurchasePointController {
 

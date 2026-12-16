@@ -17,20 +17,25 @@ public class PurchasePointService {
     @Transactional(readOnly = true)
     public List<PurchasePointResponse> getPurchasePoints() {
         return purchasePointRepository.findAll().stream()
-                .map(PurchasePointResponse::from)
+                .map(PurchasePointResponse::mapToResponse)
                 .toList();
     }
 
     @Transactional
     public PurchasePointResponse createPurchasePoint(PurchasePointRequest purchasePointRequest) {
         PurchasePoint saved = purchasePointRepository.save(purchasePointRequest.toPurchasePoint());
-        return PurchasePointResponse.from(saved);
+        return PurchasePointResponse.mapToResponse(saved);
     }
 
     @Transactional(readOnly = true)
     public PurchasePointResponse getPurchasePoint(Long purchasePointId) {
         return purchasePointRepository.findById(purchasePointId)
-                .map(PurchasePointResponse::from)
+                .map(PurchasePointResponse::mapToResponse)
                 .orElseThrow(() -> new PurchasePointNotFoundException(purchasePointId));
+    }
+
+    public PurchasePoint findById(Long purchasePointId) {
+       return purchasePointRepository.findById(purchasePointId)
+               .orElseThrow(() -> new PurchasePointNotFoundException(purchasePointId));
     }
 }

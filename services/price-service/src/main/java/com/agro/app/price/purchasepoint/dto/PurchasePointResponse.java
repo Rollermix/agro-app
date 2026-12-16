@@ -26,7 +26,7 @@ public record PurchasePointResponse(
         Instant updatedAt
 ) {
 
-    public static PurchasePointResponse from(PurchasePoint purchasePoint) {
+    public static PurchasePointResponse mapToResponse(PurchasePoint purchasePoint) {
         return new PurchasePointResponse(
                 purchasePoint.getPurchasePointId(),
                 purchasePoint.getName(),

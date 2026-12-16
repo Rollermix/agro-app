@@ -1,5 +1,5 @@
 $kind: http-request
-url: localhost:8080/api/v1/purchase-point
+url: localhost:8080/api/v1/purchase-points
 method: POST
 order: 2000
 headers:
@@ -32,7 +32,7 @@ scripts:
       pm.test("Naglowek Location wskazuje nowy skup", () => {
           const body = pm.response.json();
           pm.expect(pm.response.headers.get("Location"))
-              .to.match(new RegExp(`/api/v1/purchase-point/${body.purchasePointId}$`));
+              .to.match(new RegExp(`/api/v1/purchase-points/${body.purchasePointId}$`));
       });
 
       pm.test("Odpowiedz zawiera dane skupu", () => {

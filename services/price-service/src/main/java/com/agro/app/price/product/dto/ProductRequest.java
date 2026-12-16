@@ -12,7 +12,7 @@ public record ProductRequest(
         @Size(max = 255, message = "Product name must not exceed 255 characters")
         String productName) {
 
-    public Product mapFromRequest() {
+    public Product toProduct() {
         String normalized = productName.strip().toLowerCase(Locale.ROOT);
         return new Product(StringUtils.capitalize(normalized));
     }
