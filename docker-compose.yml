@@ -15,6 +15,8 @@ services:
       timeout: 5s
       retries: 10
 
+
+
   kafka:
     image: apache/kafka:4.4.0
     ports:
@@ -53,5 +55,41 @@ services:
        kafka:
           condition: service_healthy
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    ports:
+      - "8180:8080"
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?ustaw KC_ADMIN_PASSWORD w .env}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/${KC_DB_NAME}
+      KC_DB_USERNAME: ${KC_DB_USERNAME}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:?ustaw KC_DB_PASSWORD w .env}
+      KC_AGRO_FRONTEND_SECRET: ${KC_AGRO_FRONTEND_SECRET:?ustaw KC_AGRO_FRONTEND_SECRET w .env}
+    volumes:
+      - ./keycloak/import:/opt/keycloak/data/import:ro
+    depends_on:
+      keycloak-db:
+        condition:
+          service_healthy
+
+  keycloak-db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: ${KC_DB_NAME}
+      POSTGRES_USER: ${KC_DB_USERNAME}
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD:?ustaw KC_DB_PASSWORD w .env}
+    volumes:
+      - kc-db-data:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
 volumes:
   price-db-data:
+  kc-db-data:
