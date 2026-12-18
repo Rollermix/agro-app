@@ -101,10 +101,9 @@ public class PurchasePoint {
         if (this == o) {
             return true;
         }
-        if (o == null || effectiveClass(this) != effectiveClass(o)) {
+        if (!(o instanceof PurchasePoint other) || effectiveClass(this) != effectiveClass(o)) {
             return false;
         }
-        PurchasePoint other = (PurchasePoint) o;
         return isActive() == other.isActive()
                 && Objects.equals(getName(), other.getName())
                 && Objects.equals(getCity(), other.getCity())

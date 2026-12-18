@@ -1,5 +1,6 @@
 package com.agro.app.price.purchasepoint;
 
+import com.agro.app.price.common.CurrentUser;
 import com.agro.app.price.purchasepoint.dto.PurchasePointRequest;
 import com.agro.app.price.purchasepoint.dto.PurchasePointResponse;
 import jakarta.validation.Valid;
@@ -30,7 +31,8 @@ public class PurchasePointController {
     public ResponseEntity<PurchasePointResponse> createPurchasePoint
             (@Valid @RequestBody PurchasePointRequest purchasePointRequest,
             @AuthenticationPrincipal Jwt jwt){
-        UUID userId = UUID.fromString(jwt.getSubject());
+
+        UUID userId = CurrentUser.id(jwt);;
 
 
         PurchasePointResponse created = purchasePointService.createPurchasePoint(purchasePointRequest, userId);

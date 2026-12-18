@@ -1,5 +1,6 @@
 package com.agro.app.price.pricequote;
 
+import com.agro.app.price.common.CurrentUser;
 import com.agro.app.price.pricequote.dto.PriceQuoteRequest;
 import com.agro.app.price.pricequote.dto.PriceQuoteResponse;
 import jakarta.validation.Valid;
@@ -24,7 +25,7 @@ public class PriceQuoteController {
     public ResponseEntity<PriceQuoteResponse> addPriceQuote(@Valid @RequestBody PriceQuoteRequest priceQuoteRequest,
                                                             @AuthenticationPrincipal Jwt jwt){
 
-        UUID userId = UUID.fromString(jwt.getSubject());
+        UUID userId = CurrentUser.id(jwt);
         PriceQuoteResponse created = priceQuoteService.createPriceQuote(priceQuoteRequest, userId);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
