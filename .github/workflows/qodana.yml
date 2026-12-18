@@ -27,3 +27,5 @@ jobs:
         uses: JetBrains/qodana-action@v2026.3
         with:
           upload-result: true
+        env:
+          QODANA_TOKEN: ${{ secrets.QODANA_TOKEN_1345382240 }}
