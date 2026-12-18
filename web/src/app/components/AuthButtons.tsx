@@ -1,15 +1,13 @@
-import {auth, signIn, signOut} from "@/auth";
+import {auth, signIn} from "@/auth";
 import {Button} from "@primereact/ui/button";
+import {logout} from "@/app/actions/logout";
 
 export default async function AuthButtons() {
     const session = await auth();
     if(session?.user){
         return (
             <form className="flex items-center gap-4"
-                action={async () => {
-                    "use server";
-                    await signOut({ redirectTo: "/"});
-            }}>
+                  action={logout}>
                 <span>{session.user.name ?? session.user.email}</span>
                 <Button type="submit" severity="secondary">Wyloguj</Button>
             </form>
@@ -31,7 +29,7 @@ export default async function AuthButtons() {
                     await signIn("keycloak", { redirectTo: "/"}, { prompt: "create"});
                 }}
             >
-                <Button type="submit" variant="outlined">Zarejestruj sie</Button>
+                <Button type="submit" variant="outlined">Zarejestruj się</Button>
             </form>
         </div>
     );

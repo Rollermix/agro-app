@@ -3,4 +3,12 @@ import Keycloak from "next-auth/providers/keycloak";
 
 export const {handlers, auth, signIn, signOut} = NextAuth({
     providers:[Keycloak],
+    callbacks: {
+        jwt({token,account}){
+            if(account){
+                token.idToken = account.id_token;
+            }
+            return token;
+        }
+    }
 });
