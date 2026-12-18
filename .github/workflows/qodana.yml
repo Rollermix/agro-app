@@ -28,4 +28,4 @@ jobs:
         with:
           upload-result: true
         env:
-          QODANA_TOKEN: ${{ secrets.QODANA_TOKEN_1345382240 }}
+          QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
