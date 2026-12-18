@@ -5,10 +5,13 @@ import com.agro.app.price.pricequote.dto.PriceQuoteResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/price-quotes")
@@ -18,8 +21,11 @@ public class PriceQuoteController {
     private final PriceQuoteService priceQuoteService;
 
     @PostMapping
-    public ResponseEntity<PriceQuoteResponse> addPriceQuote(@Valid @RequestBody PriceQuoteRequest priceQuoteRequest){
-        PriceQuoteResponse created = priceQuoteService.createPriceQuote(priceQuoteRequest);
+    public ResponseEntity<PriceQuoteResponse> addPriceQuote(@Valid @RequestBody PriceQuoteRequest priceQuoteRequest,
+                                                            @AuthenticationPrincipal Jwt jwt){
+
+        UUID userId = UUID.fromString(jwt.getSubject());
+        PriceQuoteResponse created = priceQuoteService.createPriceQuote(priceQuoteRequest, userId);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(created.priceQuoteId())

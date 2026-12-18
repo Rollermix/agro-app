@@ -5,11 +5,13 @@ import com.agro.app.price.pricequote.dto.PriceQuoteResponse;
 import com.agro.app.price.product.Product;
 import com.agro.app.price.product.ProductService;
 import com.agro.app.price.purchasepoint.PurchasePoint;
-import com.agro.app.price.purchasepoint.PurchasePointNotActiveException;
+import com.agro.app.price.purchasepoint.exception.PurchasePointNotActiveException;
 import com.agro.app.price.purchasepoint.PurchasePointService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -19,12 +21,15 @@ public class PriceQuoteService {
     private final ProductService productService;
 
     @Transactional
-    public PriceQuoteResponse createPriceQuote(PriceQuoteRequest priceQuoteRequest) {
+    public PriceQuoteResponse createPriceQuote(PriceQuoteRequest priceQuoteRequest, UUID userId) {
 
         PurchasePoint purchasePoint = purchasePointService.findById(priceQuoteRequest.purchasePointId());
+        purchasePointService.requireMember(purchasePoint.getPurchasePointId(), userId);
+
         if(!purchasePoint.isActive()){
             throw new PurchasePointNotActiveException(purchasePoint.getPurchasePointId());
         }
+
         Product product = productService.findById(priceQuoteRequest.productId());
         PriceQuote priceQuote = priceQuoteRequest.toPriceQuote(purchasePoint,product);
         PriceQuote savedPriceQuote = priceQuoteRepository.save(priceQuote);

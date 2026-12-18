@@ -5,11 +5,14 @@ import com.agro.app.price.purchasepoint.dto.PurchasePointResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/purchase-points")
@@ -24,8 +27,13 @@ public class PurchasePointController {
     }
 
     @PostMapping
-    public ResponseEntity<PurchasePointResponse> createPurchasePoint(@Valid @RequestBody PurchasePointRequest purchasePointRequest){
-        PurchasePointResponse created = purchasePointService.createPurchasePoint(purchasePointRequest);
+    public ResponseEntity<PurchasePointResponse> createPurchasePoint
+            (@Valid @RequestBody PurchasePointRequest purchasePointRequest,
+            @AuthenticationPrincipal Jwt jwt){
+        UUID userId = UUID.fromString(jwt.getSubject());
+
+
+        PurchasePointResponse created = purchasePointService.createPurchasePoint(purchasePointRequest, userId);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(created.purchasePointId())

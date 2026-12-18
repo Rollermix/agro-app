@@ -1,4 +1,4 @@
-package com.agro.app.price.purchasepoint;
+package com.agro.app.price.purchasepoint.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
