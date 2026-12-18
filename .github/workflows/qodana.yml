@@ -1,0 +1,29 @@
+name: qodana
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'services/**'
+      - 'qodana.yaml'
+      - '.github/workflows/qodana.yml'
+  pull_request:
+    paths:
+      - 'services/**'
+      - 'qodana.yaml'
+      - '.github/workflows/qodana.yml'
+jobs:
+  qodana:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Qodana scan
+        uses: JetBrains/qodana-action@v2026.3
+        with:
+          upload-result: true
