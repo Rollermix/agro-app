@@ -1,6 +1,5 @@
 "use client"
 import {PrimeReactProvider} from "primereact/config";
-import Aura from "@primeuix/themes/aura";
 import React, {useState} from "react";
 import { PrimeReactStyleSheet } from "@primereact/ui/stylesheet";
 import {useServerInsertedHTML} from "next/navigation";
