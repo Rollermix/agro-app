@@ -1,5 +1,6 @@
 import { Button } from "@primereact/ui/button"
 import AuthButtons from "@/app/components/AuthButtons";
+import PurchasePointList from "@/app/components/PurchasePointList";
 
 export default function Home() {
   return (
@@ -7,6 +8,7 @@ export default function Home() {
         <header>
             <AuthButtons />
         </header>
+        <PurchasePointList />
       <h1>Sprawdź cenę skupu w Łodzi</h1>
       <div className="flex gap-4" >
         <Button>Zobacz ceny</Button>

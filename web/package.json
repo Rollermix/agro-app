@@ -12,6 +12,7 @@
     "@primeicons/react": "^8.1.0",
     "@primereact/ui": "^11.2.4",
     "@primeuix/themes": "^3.1.1",
+    "@tanstack/react-query": "^5.108.9",
     "next": "16.5.3",
     "next-auth": "^5.0.0-beta.32",
     "primereact": "^11.2.4",
