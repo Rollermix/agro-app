@@ -29,3 +29,14 @@ jobs:
 
       - name: Build
         run: mvn -B -ntp verify
+
+      - name: Coverage summary
+        run: |
+            awk -F, 'NR > 1 { missed += $8; covered += $9 }
+            END { printf "## Pokrycie testami: %.1f%% linii (%d z %d)\n", 100 * covered / (covered + missed), covered, covered + missed }' \
+            target/site/jacoco/jacoco.csv >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: jacoco-report
+          path: services/price-service/target/site/jacoco/
