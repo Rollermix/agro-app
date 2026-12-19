@@ -13,14 +13,13 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.*;
 
 
 @ExtendWith(MockitoExtension.class)
 class PurchasePointControllerTest {
 
-    private static final Long PURCHASE_POINT_ID = 1l;
+    private static final Long PURCHASE_POINT_ID = 1L;
     private static final UUID USER_ID = UUID.randomUUID();
 
     @Mock
